@@ -1,0 +1,13 @@
+ablate=[8, 9, 10, 11] band=[16, 17, 18, 19] windows=24 total pathDrop=0.159 total DE=0.322
+L18H8: pathDrop +0.014 [+0.005, +0.024]  DE(base) +0.018
+L16H8: pathDrop +0.010 [-0.001, +0.021]  DE(base) +0.015
+L19H8: pathDrop +0.010 [+0.001, +0.020]  DE(base) +0.014
+L18H1: pathDrop +0.009 [+0.001, +0.018]  DE(base) +0.016
+L17H10: pathDrop +0.009 [-0.004, +0.026]  DE(base) +0.021
+L18H10: pathDrop +0.008 [+0.003, +0.014]  DE(base) +0.013
+L19H7: pathDrop +0.008 [+0.000, +0.016]  DE(base) +0.012
+L17H1: pathDrop +0.008 [-0.000, +0.016]  DE(base) +0.013
+L16H1: pathDrop +0.008 [+0.001, +0.015]  DE(base) +0.011
+L18H0: pathDrop +0.007 [-0.004, +0.023]  DE(base) +0.013
+L17H11: pathDrop +0.007 [+0.000, +0.016]  DE(base) +0.018
+L18H14: pathDrop +0.007 [-0.005, +0.019]  DE(base) +0.022

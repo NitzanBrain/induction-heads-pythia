@@ -41,12 +41,18 @@ def rope(x, T):
     r, keep = x[..., :rd], x[..., rd:]; r1, r2 = r[..., :rd // 2], r[..., rd // 2:]
     return np.concatenate([r * np.cos(ang) + np.concatenate([-r2, r1], -1) * np.sin(ang), keep], -1)
 
+MLP_MEAN = {}; MLP_COLLECT = None
+RESID_COLLECT = None  # 2026-12-04: dict l -> residual entering layer l
+ATT_COLLECT = None  # 2026-12-03: dict l -> attention output [T,D] (+ 'x' final residual), for direct-effect analysis
+
 def forward(ids, ablate=(), collect=None, resid_at=None):
     """returns logits [T,V] and attention patterns [L,nh,T,T]; ablate = set of (layer, head) zeroed before dense,
     or dict (layer, head) -> mean vector (mean-ablation); collect = list to receive per-layer mean z."""
     T = len(ids); x = E[ids]; mask = np.triu(np.full((T, T), -1e10, np.float32), 1); pats = []
     for l in range(L):
         p = f"gpt_neox.layers.{l}."
+        if RESID_COLLECT is not None:
+            RESID_COLLECT[l] = x
         h = ln(x, p + "input_layernorm")
         qkv = (h @ W[p + "attention.query_key_value.weight"].T + W[p + "attention.query_key_value.bias"])
         qkv = qkv.reshape(T, nh, 3 * hd).transpose(1, 0, 2)
@@ -64,9 +70,18 @@ def forward(ids, ablate=(), collect=None, resid_at=None):
         h2 = ln(x, p + "post_attention_layernorm")
         f = h2 @ W[p + "mlp.dense_h_to_4h.weight"].T + W[p + "mlp.dense_h_to_4h.bias"]
         f = 0.5 * f * (1 + erf(f / np.sqrt(2)))
-        x = x + att + f @ W[p + "mlp.dense_4h_to_h.weight"].T + W[p + "mlp.dense_4h_to_h.bias"]
+        mo = f @ W[p + "mlp.dense_4h_to_h.weight"].T + W[p + "mlp.dense_4h_to_h.bias"]
+        if MLP_COLLECT is not None:
+            MLP_COLLECT.setdefault(l, []).append(mo.mean(0))  # per-layer mean MLP output (for MLP mean-ablation)
+        if l in MLP_MEAN:
+            mo = np.broadcast_to(MLP_MEAN[l], mo.shape)  # MLP mean-ablation (2026-11-29)
+        if ATT_COLLECT is not None:
+            ATT_COLLECT[l] = att; ATT_COLLECT[(l, 'z')] = z.copy()   # z: [nh, T, hd] after ablation
+        x = x + att + mo
         if resid_at == l:
             return x  # residual stream after block l (used by validate_hf.py)
+    if ATT_COLLECT is not None:
+        ATT_COLLECT['x'] = x
     return ln(x, "gpt_neox.final_layer_norm") @ U.T, np.stack(pats)
 
 def nll(logits, ids):

@@ -1,0 +1,28 @@
+# Commands for runs r40–r49 (Pythia-410m)
+
+Model: `EleutherAI/pythia-410m`, Hugging Face snapshot `9879c9b5f8bea9051dcb0e68dff21493d67e9d4f` (final checkpoint). Set `MODEL` to that snapshot directory.
+Texts (sha256 prefix): `MINE` = my own 2026 notes text, 719,782 bytes, `781ae3a2952daa72…`, **not published** (it contains private notes), so r40, r42, r43, r45, r46 and r48 cannot be re-run exactly by others. `SHERLOCK` = Project Gutenberg 1661, `922e2a12ccb43a4c…`. `MOBY` = Project Gutenberg 2701, `b5e88b71a1cda068…`.
+All runs: 24 windows, mean ablation (8 reference windows), numpy, `python -I`, from `code/`.
+r40–r45 commands are reconstructed from the log headers (the shell scripts for those runs were not saved); r46–r49 are copied from their scripts.
+
+```
+# r40 / r41: DE vs TE of L8–11
+python -I icl_de.py $MODEL $MINE 24 "8 9 10 11"
+python -I icl_de.py $MODEL $SHERLOCK 24 "8 9 10 11"
+# r42: path L8–11 -> all of L12–23 attention
+ABLAYERS="8 9 10 11" python -I icl_de.py $MODEL $MINE 24 "12 13 14 15 16 17 18 19 20 21 22 23"
+# r43: path by band
+for B in "12 13 14 15" "16 17 18 19" "20 21 22 23"; do ABLAYERS="8 9 10 11" python -I icl_de.py $MODEL $MINE 24 "$B"; done
+# r44: Sherlock, L16–19
+ABLAYERS="8 9 10 11" python -I icl_de.py $MODEL $SHERLOCK 24 "16 17 18 19"
+# r45: per head in L16–19
+ABLAYERS="8 9 10 11" python -I icl_heads.py $MODEL $MINE 24 "16 17 18 19"
+# r46 / r47 / r49: Q/K/V route into L16–19 (my text / Sherlock / Moby-Dick)
+ABLAYERS="8 9 10 11" python -I icl_qkv.py $MODEL $MINE 24 "16 17 18 19"
+ABLAYERS="8 9 10 11" python -I icl_qkv.py $MODEL $SHERLOCK 24 "16 17 18 19"
+ABLAYERS="8 9 10 11" python -I icl_qkv.py $MODEL $MOBY 24 "16 17 18 19"
+# r48: per-head K-only and Q-only route
+ABLAYERS="8 9 10 11" python -I icl_qkv_heads.py $MODEL $MINE 24 "16 17 18 19"
+```
+Set `DUMP=<file>.npy` to save per-window rows (the files in `results/dumps/`).
+The loss-based band scan quoted in §1 (44%, 4%, 7%; Sherlock 34%, 17%, 41%) comes from `icl2.py` runs 33–39 (48 windows); see `NOTES.md`.
