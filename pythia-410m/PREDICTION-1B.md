@@ -13,3 +13,8 @@ Addendum (same day, before any causal 1B run): with the exact chance level (run 
 Addendum 2 (2026-12-05 07:29 Israel time, still before any causal 1B run). A reviewer pointed out that "V-only drop ≤ 0" is easy to meet, because the weights already put L11–12's values below chance. So I add a stricter criterion, alongside the original, not replacing it:
 3. On Sherlock, the paired difference (K-only drop − V-only drop) has a 95% CI above 0, **and** the K-only drop is at least 30% of the "all" (Q+K+V) drop.
 The original criteria 1–2 stay as written. I will report all three. A code review also found that my first composition runs (r51–r55) did not project every read onto the LayerNorm-centred subspace. The corrected runs are r56 (410m) and r57 (1B). For 1B the change is under 0.003 in every cell, so the basis above is unchanged.
+
+Addendum 3 (2026-12-05 07:32 Israel time, still before any causal 1B run): clarifications after a verification review.
+- "Under 0.003" refers to unrounded values; the rounded grids in the logs can differ by 0.01.
+- r55 was run with EXACT=1 (see COMMANDS.md).
+- Criteria 1–2 decide "falsified". Criterion 3 is a stricter test that I will report as passed or failed on its own; failing it alone does not count as falsifying the prediction.

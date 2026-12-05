@@ -61,18 +61,18 @@ Paired K − V: +0.178 [0.112, 0.256] on my text, +0.106 [0.070, 0.148] on Sherl
 
 So L16–19 use what L8–11 write mainly to decide **where to attend**, not **what to copy**. This fits the known idea of composition, where an earlier layer writes features that a later head uses in its queries or keys to find the right position, as with K-composition in induction heads (Elhage et al. 2021; Olsson et al. 2022 write that "Prefix matching is implemented with K-composition (and to a lesser extent Q-composition)"). Per head (my text), both the K and the Q route are diffuse (top 5 of 64 heads: 32% and 41%); five heads appear in the top 8 of both lists.
 
-A weights-only check is consistent with this but weaker, and it doesn't single out L8–11. I computed composition scores (Elhage et al. 2021) for every pair of an earlier (writer) and a later (reader) layer. The scores are weights only: LayerNorm gains are folded in, every read and write is projected onto the LayerNorm-centred subspace, the rotary rotation is not applied (rotary dimensions are kept as content), and biases are ignored. Each number below is a ratio of the squared score to its exact chance level under a random rotation, 1/(D−1) (Wang 2026, "The Communication Map of a Transformer", arXiv 2608.22007, Prop. 5; I checked by Monte Carlo that random writers give 1.000 ± 0.001). So 1× means chance, and the ratios are of squared scores. Ranges are over per-layer means across head pairs.
+A weights-only check is consistent with this but weaker, and it doesn't single out L8–11. I computed composition scores (Elhage et al. 2021) for every pair of an earlier (writer) and a later (reader) layer. The scores are weights only: LayerNorm gains are folded in, every read and write is projected onto the LayerNorm-centred subspace, the rotary rotation is not applied (rotary dimensions are kept as content), and biases are ignored. Each number below is a ratio of the squared score to its exact chance level under a random rotation, 1/(D−1) (Wang 2026, "The Communication Map of a Transformer", arXiv 2608.22007, Prop. 5; with 400 random centred writers, the Monte Carlo means are 0.997–1.001 for three reader heads, `mc_chance.log`). So 1× means chance, and the ratios are of squared scores. Rows of a map are writer layers and columns are reader layers. Each range below is over per-layer means across head pairs.
 
 In Pythia-410m (run r56):
 - **Values.** The values of reader layers 16–19 score below chance against writer layers 0–11 (per-reader-layer means 0.74–0.86×). Reader layers 12–15 sit near chance (1.02–1.10×). This is a property of the readers, so on its own it doesn't point to L8–11. It is also partly a general effect: Wang maps GPT-2 and Pythia 160m–6.9B and reports "active suppression in the V-composition channel at every scale we map", leaving the cause open.
 - **Keys.** The highest key scores into L16–19 come from writer layers 6–9 (1.32–1.38×). Layers 0–4 score 1.08–1.14× and layers 10–15 score 0.92–1.08×. That covers layers 8 and 9 of L8–11, but not 10–11.
 - **Queries.** Query scores into L16–19 rise overall with writer depth, from 1.09× at layer 0 to 1.77× at layer 11, though not monotonically.
-- **The reader band.** I fixed L16–19 from the causal test before computing the map. Among all 4-layer reader windows, it has the largest key-to-value ratio (1.49×).
+- **The reader band.** I fixed L16–19 from the causal test before computing the map. Among all 4-layer reader windows, it has the largest key-to-value ratio: 1.49×, the mean over layer pairs (writers 0–11) of K/V.
 
 In Pythia-1B (run r57), both patterns appear at about the same relative depth:
 - **Values.** Reader layers 11–12 (of 16) score 0.77–0.85× against writer layers 0–7. Reader layers 8–9 score 1.16–1.32×.
 - **Keys.** The strongest key sources into layers 11–12 are writer layers 4–6 (1.35–1.52×). Layers 0–3 score 1.13–1.27× and layers 7–10 score 0.99–1.16×.
-- **The reader band.** Among 2-layer reader windows, the key-to-value ratio peaks at layers 11–12 (1.60×).
+- **The reader band.** Among 2-layer reader windows, the key-to-value ratio, computed the same way over writers 0–7, peaks at layers 11–12 (1.60×).
 
 The causal 1B test is not run yet. I wrote the prediction down publicly before running it (`PREDICTION-1B.md`). Code: `compose.py`, `compose_map.py` (`EXACT=1`).
 

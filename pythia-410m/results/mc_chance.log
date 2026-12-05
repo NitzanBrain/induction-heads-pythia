@@ -1,0 +1,4 @@
+# model=/home/brain/brain/cache/hf/hub/models--EleutherAI--pythia-410m/snapshots/9879c9b5f8bea9051dcb0e68dff21493d67e9d4f D=1024 n=400
+reader L17H11: mean score^2*(D-1)  K 0.999±0.001  Q 1.001±0.001  V 1.000±0.001
+reader L18H8: mean score^2*(D-1)  K 0.999±0.001  Q 0.999±0.001  V 1.000±0.001
+reader L12H3: mean score^2*(D-1)  K 1.000±0.001  Q 0.997±0.001  V 1.001±0.001

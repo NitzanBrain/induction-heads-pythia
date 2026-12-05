@@ -36,6 +36,8 @@ EXACT=1 DUMP=compose_map_1b_exact.npy python -I compose_map.py $MODEL1B 0
 # r56 / r57: same after the centring fix (all reads projected); numbers quoted in the write-up
 EXACT=1 DUMP=cm_410m_r56.npy python -I compose_map.py $MODEL 0
 EXACT=1 DUMP=cm_1b_r57.npy python -I compose_map.py $MODEL1B 0
+# Monte Carlo check of the exact chance level (results/mc_chance.log)
+python -I mc_chance.py $MODEL 400
 ```
 Set `DUMP=<file>.npy` to save per-window rows (the files in `results/dumps/`).
 The loss-based band scan quoted in §1 (44%, 4%, 7%; Sherlock 34%, 17%, 41%) comes from `icl2.py` runs 33–39 (48 windows); see `NOTES.md`.
