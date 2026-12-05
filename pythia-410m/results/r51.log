@@ -1,0 +1,8 @@
+model 9879c9b5f8bea9051dcb0e68dff21493d67e9d4f NOROT=False NR=64; ratio = score / chance (mean over pairs), [5th, 95th pct of pair ratios]
+  L2-5 -> L16-19: K=1.062 [0.96,1.24]  Q=1.078 [0.99,1.22]  V=0.911 [0.73,1.07]  K/V pair-ratio mean 1.186, frac K>V 0.91
+  L2-5 -> L20-23: K=1.048 [0.96,1.18]  Q=1.070 [0.97,1.21]  V=0.953 [0.80,1.05]  K/V pair-ratio mean 1.109, frac K>V 0.87
+ L8-11 -> L16-19: K=1.070 [0.75,1.52]  Q=1.227 [0.91,1.80]  V=0.841 [0.62,1.10]  K/V pair-ratio mean 1.322, frac K>V 0.82
+ L8-11 -> L20-23: K=1.058 [0.83,1.43]  Q=1.176 [0.92,1.64]  V=0.916 [0.71,1.07]  K/V pair-ratio mean 1.181, frac K>V 0.78
+L12-15 -> L16-19: K=0.957 [0.70,1.42]  Q=1.233 [0.82,2.08]  V=0.846 [0.58,1.21]  K/V pair-ratio mean 1.184, frac K>V 0.72
+L12-15 -> L20-23: K=0.974 [0.75,1.29]  Q=1.204 [0.85,1.93]  V=0.913 [0.69,1.13]  K/V pair-ratio mean 1.093, frac K>V 0.59
+29.39s 1512972KB

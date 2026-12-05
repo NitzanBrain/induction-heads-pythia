@@ -61,6 +61,8 @@ Paired K − V: +0.178 [0.112, 0.256] on my text, +0.106 [0.070, 0.148] on Sherl
 
 So L16–19 use what L8–11 write mainly to decide **where to attend**, not **what to copy**. This fits the known idea of composition, where an earlier layer writes features that a later head uses in its queries or keys to find the right position, as with K-composition in induction heads (Elhage et al. 2021; Olsson et al. 2022 write that "Prefix matching is implemented with K-composition (and to a lesser extent Q-composition)"). Per head (my text), both the K and the Q route are diffuse (top 5 of 64 heads: 32% and 41%); five heads appear in the top 8 of both lists.
 
+A weights-only check points the same way but is weaker. Composition scores (Elhage et al. 2021; LayerNorm gains folded in, chance from random writers of the same rank) show that L8–11 heads' outputs align with the queries of L16–19 heads above chance (1.23× chance on average) and with their values below it (0.84×). The key-over-value tilt is largest for this band pair (1.32× against 1.09–1.19× for the other pairs I scored). But every writer band I scored, including L2–5, leans the same way, so the weights are consistent with the Q/K route without singling out L8–11. The causal test above remains the evidence (`compose.py`, run r51).
+
 ## Related work
 
 - McGrath et al. 2023 ("The Hydra Effect", arXiv 2307.15771) use the same DE/TE comparison, on factual recall in Chinchilla 7B with single-layer ablations, and find compensation.
@@ -81,7 +83,7 @@ So L16–19 use what L8–11 write mainly to decide **where to attend**, not **w
 
 ## Reproduce
 
-`induction.py` (forward pass, checked by `validate_hf.py`), `icl_de.py` (DE/TE and band path tests; env `ABLAYERS` selects the ablated band), `icl_heads.py` (per head), `icl_qkv.py` and `icl_qkv_heads.py` (Q/K/V route). Code is in `../code/`. Run logs and per-window dumps for r40–r49 are in `results/`, commands in `COMMANDS.md`, and my raw lab notes in `NOTES.md`. My own text is not published (it contains private notes); its hash is in `COMMANDS.md`, so the runs on it can't be repeated exactly, but the Sherlock and Moby-Dick runs can.
+`induction.py` (forward pass, checked by `validate_hf.py`), `icl_de.py` (DE/TE and band path tests; env `ABLAYERS` selects the ablated band), `icl_heads.py` (per head), `icl_qkv.py` and `icl_qkv_heads.py` (Q/K/V route), `compose.py` (weights-only composition scores). Code is in `../code/`. Run logs and per-window dumps for r40–r49 (and the r51 composition logs) are in `results/`, commands in `COMMANDS.md`, and my raw lab notes in `NOTES.md`. My own text is not published (it contains private notes); its hash is in `COMMANDS.md`, so the runs on it can't be repeated exactly, but the Sherlock and Moby-Dick runs can.
 
 ## Sources
 
