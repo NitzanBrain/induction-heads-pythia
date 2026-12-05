@@ -1,4 +1,4 @@
-# Commands for runs r40–r49 and r51 (Pythia-410m)
+# Commands for runs r40–r49 and r51–r53 (Pythia-410m; r53 on Pythia-1B weights)
 
 Model: `EleutherAI/pythia-410m`, Hugging Face snapshot `9879c9b5f8bea9051dcb0e68dff21493d67e9d4f` (final checkpoint). Set `MODEL` to that snapshot directory.
 Texts (sha256 prefix): `MINE` = my own 2026 notes text, 719,782 bytes, `781ae3a2952daa72…`, **not published** (it contains private notes), so r40, r42, r43, r45, r46 and r48 cannot be re-run exactly by others. `SHERLOCK` = Project Gutenberg 1661, `922e2a12ccb43a4c…`. `MOBY` = Project Gutenberg 2701, `b5e88b71a1cda068…`.
@@ -28,6 +28,8 @@ python -I compose.py $MODEL 64
 NOROT=1 python -I compose.py $MODEL 64
 # r52: layer x layer map
 python -I compose_map.py $MODEL 32
+# r53: same map on Pythia-1B weights (EleutherAI/pythia-1b, final checkpoint)
+DUMP=compose_map_1b.npy python -I compose_map.py $MODEL1B 32
 ```
 Set `DUMP=<file>.npy` to save per-window rows (the files in `results/dumps/`).
 The loss-based band scan quoted in §1 (44%, 4%, 7%; Sherlock 34%, 17%, 41%) comes from `icl2.py` runs 33–39 (48 windows); see `NOTES.md`.
