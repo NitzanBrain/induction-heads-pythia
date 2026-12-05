@@ -19,6 +19,7 @@ for l1 in range(L - 1):
     for l2 in range(l1 + 1, L):
         M[l1, l2] = np.mean([f(g["scores"](*w, r)) / chance[(l2, h)] for w in pw for h, r in enumerate(H[l2])], 0)
 np.save(os.environ.get("DUMP", "compose_map.npy"), M)
+print(f"# model={os.path.abspath(sys.argv[1])} L={L} nh={nh} D={D} EXACT={int(EXACT)} NOROT={int(g['NOROT'])} NR={g['NR']} ratio={'score^2*(D-1)' if EXACT else 'score/mean(random-writer score)'}")
 for i, m in enumerate(["K", "Q", "V", "K/V", "Q/V"]):
     X = M[..., i] if i < 3 else M[..., 0 if m == "K/V" else 1] / M[..., 2]
     print(f"\n{m} (rows writer layer, cols reader layer)\n     " + " ".join(f"{c:>4}" for c in range(L)))

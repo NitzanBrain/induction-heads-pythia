@@ -1,6 +1,6 @@
 """Weight-only Q/K/V composition scores (Elhage et al. 2021) between writer-band heads and reader-band heads.
 2026-12-05, Nitzan. Own test for article §3: do L8-11 heads compose with L16-19 via K/Q more than via V, from weights alone?
-LN gains folded (G), LN mean-centering projected out (P) on the writer output. Rotary ignored (content part);
+LN gains folded (G), LN mean-centering projected out (P) on the writer output. Rotary rotation not applied (rotary dims kept as content unless NOROT=1); biases ignored; ALL reads (q,k,v of readers, v of writers) and writer outputs projected to the centred subspace;
 variant NOROT=1 drops the rotary dims of Q/K. Chance = random Gaussian writers (same shape/rank), per reader & metric.
 usage: python -I compose.py <model_dir> [nrand]"""
 import sys, json, struct, pathlib, os
@@ -32,10 +32,10 @@ def heads(l):
     Wd = W[p + "attention.dense.weight"]
     out = []
     for h in range(nh):
-        q, k, v = qkv[h, 0], qkv[h, 1], qkv[h, 2]
+        q, k, v = qkv[h, 0] @ P, qkv[h, 1] @ P, qkv[h, 2] @ P  # every read acts on a LayerNorm-centred input (2026-12-05 review fix)
         if NOROT:
             q, k = q[rd:], k[rd:]
-        out.append(dict(q=q, k=k, v=v, o=Wd[:, h * hd:(h + 1) * hd]))
+        out.append(dict(q=q, k=k, v=v, o=P @ Wd[:, h * hd:(h + 1) * hd]))
     return out
 
 def tr(UtU, M, VVt):  # ||U M V||_F^2 = tr(M^T U^T U M V V^T)
@@ -47,7 +47,7 @@ def prep_reader(r):
     r["nV2"] = np.sqrt(max(np.trace(r["oo"] @ r["vv"]), 0.0))
 
 def prep_writer(o, v):
-    Po = P @ o; vv = v @ v.T
+    Po = P @ o; v = v @ P; vv = v @ v.T  # writer reads a centred input and its output is centred by the reader's LN
     return Po, vv, np.sqrt(max(np.trace((Po.T @ Po) @ vv), 0.0))
 
 def scores(Po, vv, nW, r):
