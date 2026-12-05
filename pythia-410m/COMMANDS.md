@@ -26,6 +26,8 @@ ABLAYERS="8 9 10 11" python -I icl_qkv_heads.py $MODEL $MINE 24 "16 17 18 19"
 # r51: weights-only Q/K/V composition scores (no text needed; 64 random writers for chance)
 python -I compose.py $MODEL 64
 NOROT=1 python -I compose.py $MODEL 64
+# r52: layer x layer map
+python -I compose_map.py $MODEL 32
 ```
 Set `DUMP=<file>.npy` to save per-window rows (the files in `results/dumps/`).
 The loss-based band scan quoted in §1 (44%, 4%, 7%; Sherlock 34%, 17%, 41%) comes from `icl2.py` runs 33–39 (48 windows); see `NOTES.md`.
