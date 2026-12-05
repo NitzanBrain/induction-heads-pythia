@@ -7,3 +7,5 @@ Prediction, same method as the 410m write-up (24 windows, mean ablation over 8 r
 2. Path patching into attention layers 11–12: the K-only drop is positive with a 95% CI above 0, and the V-only drop is ≤ 0 (or its CI includes 0).
 
 Falsified if, on Sherlock, the K-only CI includes 0, or the V-only drop is significantly positive. Either outcome will be reported.
+
+Addendum (same day, before any causal 1B run): with the exact chance level (run r55), the same pattern holds. 1B layers 11–12 have values at 0.77–0.85× chance, and the key sources into them are layers 4–6 (1.35–1.52×). The prediction is unchanged.
