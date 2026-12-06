@@ -1,0 +1,16 @@
+== /home/brain/brain/cache/text/pg1661.txt 0 1 2 3 23:33
+ablate=[0, 1, 2, 3] band=[0, 1, 2, 3] windows=24 G=0.660 [0.512, 0.803] TE=0.383 [0.219, 0.540] DE=-0.004 [-0.017, 0.009] DE-TE=-0.387 [-0.554, -0.217] TE/G=0.58 DE/G=-0.01 pathDrop=-0.004 [-0.017, 0.008] pathDrop/TE=-0.01
+== /home/brain/brain/cache/text/pg1661.txt 4 5 6 7 00:22
+ablate=[4, 5, 6, 7] band=[4, 5, 6, 7] windows=24 G=0.660 [0.512, 0.803] TE=0.337 [0.228, 0.440] DE=0.052 [0.005, 0.108] DE-TE=-0.285 [-0.374, -0.193] TE/G=0.51 DE/G=0.08 pathDrop=0.052 [0.004, 0.106] pathDrop/TE=0.16
+== /home/brain/brain/cache/text/pg1661.txt 8 9 10 11 01:10
+ablate=[8, 9, 10, 11] band=[8, 9, 10, 11] windows=24 G=0.660 [0.512, 0.803] TE=0.384 [0.279, 0.486] DE=0.110 [0.058, 0.170] DE-TE=-0.274 [-0.365, -0.186] TE/G=0.58 DE/G=0.17 pathDrop=0.110 [0.058, 0.167] pathDrop/TE=0.29
+== /home/brain/brain/cache/text/pg1661.txt 12 13 14 15 01:57
+ablate=[12, 13, 14, 15] band=[12, 13, 14, 15] windows=24 G=0.660 [0.512, 0.803] TE=0.283 [0.218, 0.351] DE=0.285 [0.196, 0.383] DE-TE=0.003 [-0.053, 0.060] TE/G=0.43 DE/G=0.43 pathDrop=0.285 [0.194, 0.392] pathDrop/TE=1.01
+== /home/brain/brain/cache/text/nitzan-knowledge-2026.txt 0 1 2 3 02:44
+ablate=[0, 1, 2, 3] band=[0, 1, 2, 3] windows=24 G=1.099 [0.773, 1.521] TE=0.597 [0.368, 0.878] DE=-0.005 [-0.020, 0.010] DE-TE=-0.602 [-0.888, -0.381] TE/G=0.54 DE/G=-0.00 pathDrop=-0.005 [-0.019, 0.009] pathDrop/TE=-0.01
+== /home/brain/brain/cache/text/nitzan-knowledge-2026.txt 4 5 6 7 03:31
+ablate=[4, 5, 6, 7] band=[4, 5, 6, 7] windows=24 G=1.099 [0.773, 1.521] TE=0.558 [0.351, 0.823] DE=0.154 [0.087, 0.230] DE-TE=-0.404 [-0.617, -0.241] TE/G=0.51 DE/G=0.14 pathDrop=0.154 [0.092, 0.234] pathDrop/TE=0.28
+== /home/brain/brain/cache/text/nitzan-knowledge-2026.txt 8 9 10 11 04:18
+ablate=[8, 9, 10, 11] band=[8, 9, 10, 11] windows=24 G=1.099 [0.773, 1.521] TE=0.560 [0.388, 0.764] DE=0.284 [0.164, 0.443] DE-TE=-0.276 [-0.363, -0.193] TE/G=0.51 DE/G=0.26 pathDrop=0.284 [0.165, 0.444] pathDrop/TE=0.51
+== /home/brain/brain/cache/text/nitzan-knowledge-2026.txt 12 13 14 15 05:07
+ablate=[12, 13, 14, 15] band=[12, 13, 14, 15] windows=24 G=1.099 [0.773, 1.521] TE=0.349 [0.244, 0.470] DE=0.432 [0.276, 0.596] DE-TE=0.083 [-0.019, 0.185] TE/G=0.32 DE/G=0.39 pathDrop=0.432 [0.276, 0.616] pathDrop/TE=1.24

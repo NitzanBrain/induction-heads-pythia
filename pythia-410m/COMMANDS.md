@@ -41,3 +41,11 @@ python -I mc_chance.py $MODEL 400
 ```
 Set `DUMP=<file>.npy` to save per-window rows (the files in `results/dumps/`).
 The loss-based band scan quoted in §1 (44%, 4%, 7%; Sherlock 34%, 17%, 41%) comes from `icl2.py` runs 33–39 (48 windows); see `NOTES.md`.
+
+## Pythia-1B causal runs (2026-12-05/06), see RESULT-1B.md
+```
+KEEP16=1 bash run50.sh                                                       # r58 (pre-fix centring)
+KEEP16=1 ABLAYERS="5 6 7" python -I icl_qkv.py $MODEL1B <text> 24 "11 12"    # r59
+KEEP16=1 python -I icl_de.py $MODEL1B pg1661.txt 24 "5 6 7"                  # r60
+python -I paired_kv.py results/r59.log                                       # r59-paired.log
+```

@@ -19,7 +19,7 @@ for r0 in np.linspace(256, len(ids) - 769, 8).astype(int):
 mz = np.mean(acc, 0)
 ABL_L = [int(x) for x in os.environ.get("ABLAYERS", "8 9 10 11").split()]
 AB = {(l, h): mz[l, h] for l in ABL_L for h in range(nh)}
-g = W["gpt_neox.final_layer_norm.weight"]; Uc = M.U - M.U.mean(0)
+g = W["gpt_neox.final_layer_norm.weight"]; _U = M.U.astype(np.float32); Uc = _U - _U.mean(0)  # fp32 centring (12-06; KEEP16 keeps U fp16)
 T = 512; mask = np.triu(np.full((T, T), -1e10, np.float32), 1)
 
 def qkv_of(x, l):

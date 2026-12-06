@@ -24,7 +24,7 @@ for r0 in np.linspace(256, len(ids) - 769, 8).astype(int):
 mz = np.mean(acc, 0)                                  # [L, nh, hd]
 ABL_L = [int(x) for x in os.environ.get("ABLAYERS", "").split()] or BAND   # path mode: ablate ABLAYERS, read DE of BAND
 AB = {(l, h): mz[l, h] for l in ABL_L for h in range(nh)}
-W = M.W; g = W["gpt_neox.final_layer_norm.weight"]; Uc = M.U - M.U.mean(0)   # centred unembedding
+W = M.W; g = W["gpt_neox.final_layer_norm.weight"]; _U = M.U.astype(np.float32); Uc = _U - _U.mean(0)  # fp32 centring (12-06; KEEP16 keeps U fp16)   # centred unembedding
 att_mean = {l: mz[l].reshape(-1) @ W[f"gpt_neox.layers.{l}.attention.dense.weight"].T + W[f"gpt_neox.layers.{l}.attention.dense.bias"] for l in BAND}
 
 def run(seq, ablate):

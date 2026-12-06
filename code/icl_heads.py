@@ -16,7 +16,7 @@ for r0 in np.linspace(256, len(ids) - 769, 8).astype(int):
 mz = np.mean(acc, 0)
 ABL_L = [int(x) for x in os.environ["ABLAYERS"].split()]
 AB = {(l, h): mz[l, h] for l in ABL_L for h in range(nh)}
-W = M.W; g = W["gpt_neox.final_layer_norm.weight"]; Uc = M.U - M.U.mean(0)
+W = M.W; g = W["gpt_neox.final_layer_norm.weight"]; _U = M.U.astype(np.float32); Uc = _U - _U.mean(0)  # fp32 centring (12-06; KEEP16 keeps U fp16)
 WO = {l: W[f"gpt_neox.layers.{l}.attention.dense.weight"] for l in BAND}   # [D, D], column block h*hd:(h+1)*hd = head h
 def run(seq, ablate):
     M.ATT_COLLECT = {}; M.forward(seq, ablate); C = M.ATT_COLLECT; M.ATT_COLLECT = None

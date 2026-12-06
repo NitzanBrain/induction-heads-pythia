@@ -21,7 +21,7 @@ def load(path):
         if k == "__metadata__" or v["dtype"] == "U8":
             continue
         a, b = v["data_offsets"]; dt = {"F16": np.float16, "F32": np.float32}[v["dtype"]]
-        out[k] = np.frombuffer(raw[base + a:base + b], dtype=dt).reshape(v["shape"]).astype(DT)
+        out[k] = np.frombuffer(raw[base + a:base + b], dtype=dt).reshape(v["shape"]); out[k] = out[k] if (os.environ.get("KEEP16") and dt == np.float16 and out[k].ndim == 2 and "embed_in" not in k) else out[k].astype(DT)  # KEEP16 (12-05): 2-D fp16 weights stay fp16 on memmap; numpy upcasts per matmul -> same fp32 math, ~half RAM
     return out
 
 W = load(str(d / "model.safetensors"))

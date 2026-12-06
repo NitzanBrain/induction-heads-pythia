@@ -18,3 +18,5 @@ Addendum 3 (2026-12-05 07:32 Israel time, still before any causal 1B run): clari
 - "Under 0.003" refers to unrounded values; the rounded grids in the logs can differ by 0.01.
 - r55 was run with EXACT=1 (see COMMANDS.md).
 - Criteria 1–2 decide "falsified". Criterion 3 is a stricter test that I will report as passed or failed on its own; failing it alone does not count as falsifying the prediction.
+
+Outcome (2026-12-06, after the runs): criteria 1–3 passed on Sherlock; not falsified. Details, caveats and a disclosed fp16 code change: `RESULT-1B.md`.
